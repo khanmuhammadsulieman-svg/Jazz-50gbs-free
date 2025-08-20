@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jazz 35 GB Free</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b132b;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1c2541;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 320px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-blue { background: #007bff; color: white; }
+    .btn-green { background: #28a745; color: white; }
+    .btn-gray { background: #6c757d; color: white; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Page 1 -->
+    <div id="page1">
+      <h2>Enter Mobile Number</h2>
+      <input type="text" id="mobile" placeholder="03000000000">
+      <button class="btn-blue" onclick="goToPage2()">Jazz 35 GB Free</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="hidden">
+      <h3>Please send 200 Rs on this account:</h3>
+      <p><b>Name:</b> Muhammad Sulieman Khan</p>
+      <p><b>Number:</b> 03044527009</p>
+      <button class="btn-green" onclick="goToPage3()">I Have Sent</button>
+      <button class="btn-gray" onclick="backToMain()">I Will Send Later</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div id="page3" class="hidden">
+      <h3>Please contact on this WhatsApp number for activation:</h3>
+      <p><b>WhatsApp:</b> 03044527009</p>
+      <button class="btn-gray" onclick="backToMain()">Back to Main</button>
+    </div>
+  </div>
+
+  <script>
+    function goToPage2() {
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("page2").classList.remove("hidden");
+    }
+    function goToPage3() {
+      document.getElementById("page2").classList.add("hidden");
+      document.getElementById("page3").classList.remove("hidden");
+    }
+    function backToMain() {
+      document.getElementById("page2").classList.add("hidden");
+      document.getElementById("page3").classList.add("hidden");
+      document.getElementById("page1").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
